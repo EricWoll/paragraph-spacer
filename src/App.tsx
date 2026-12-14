@@ -100,7 +100,7 @@ const toastClassNames = {
     title: 'text-sm font-medium',
     description: 'text-xs text-slate-500 dark:text-slate-400',
     actions: 'flex gap-2',
-    action: 'rounded-md bg-indigo-600 px-2.5 py-1 text-xs font-medium text-white hover:bg-indigo-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500',
+    action: 'cursor-pointer rounded-md bg-indigo-600 px-2.5 py-1 text-xs font-medium text-white hover:bg-indigo-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500',
     cancel: 'rounded-md border border-slate-300 px-2.5 py-1 text-xs font-medium hover:bg-slate-50 dark:border-slate-600 dark:hover:bg-slate-800',
     close: 'hover:cursor-pointer absolute top-1 right-1 grid size-6 place-items-center rounded-md text-slate-400 hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800 dark:hover:text-slate-200 [&_svg]:size-3.5',
     progress: 'h-0.5 bg-indigo-500',
