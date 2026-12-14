@@ -1,0 +1,89 @@
+@import "tailwindcss";
+
+/* Dark mode is driven by a class on <html> (set from the saved theme, or the system setting). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+html {
+  color-scheme: light;
+}
+html.dark {
+  color-scheme: dark;
+}
+
+body {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ---------------------------------------------------------------------------
+   Nodara Toast: the kit ships unstyled, so type colours and motion live here.
+   --------------------------------------------------------------------------- */
+[data-slot="toast"] {
+  transition:
+    opacity 0.22s ease,
+    transform 0.22s ease,
+    translate 0.22s ease,
+    scale 0.22s ease,
+    height 0.22s ease;
+}
+[data-slot="toast"][data-state="closing"] {
+  opacity: 0;
+  --exit-y: 10px;
+}
+[data-slot="toast-card"] {
+  animation: toast-in 0.24s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+}
+[data-slot="toast"][data-type="success"] [data-slot="toast-icon"] {
+  color: #059669;
+}
+[data-slot="toast"][data-type="error"] [data-slot="toast-icon"] {
+  color: #dc2626;
+}
+[data-slot="toast"][data-type="warning"] [data-slot="toast-icon"] {
+  color: #d97706;
+}
+[data-slot="toast"][data-type="info"] [data-slot="toast-icon"] {
+  color: #4f46e5;
+}
+html.dark [data-slot="toast"][data-type="success"] [data-slot="toast-icon"] {
+  color: #34d399;
+}
+html.dark [data-slot="toast"][data-type="error"] [data-slot="toast-icon"] {
+  color: #f87171;
+}
+html.dark [data-slot="toast"][data-type="warning"] [data-slot="toast-icon"] {
+  color: #fbbf24;
+}
+html.dark [data-slot="toast"][data-type="info"] [data-slot="toast-icon"] {
+  color: #818cf8;
+}
+
+/* ---------------------------------------------------------------------------
+   Nodara Progress: indeterminate bar.
+   --------------------------------------------------------------------------- */
+[data-slot="progress-indicator"][data-state="indeterminate"] {
+  width: 40%;
+  animation: progress-slide 1.1s ease-in-out infinite;
+}
+@keyframes progress-slide {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(250%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-slot="toast"],
+  [data-slot="toast-card"],
+  [data-slot="progress-indicator"][data-state="indeterminate"] {
+    animation: none;
+    transition: none;
+  }
+}
